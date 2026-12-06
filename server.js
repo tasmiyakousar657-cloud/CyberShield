@@ -9,7 +9,6 @@ const app = express();
 
 const PORT = process.env.PORT || 3000;
 const SESSION_SECRET = process.env.SESSION_SECRET;
-
 const PUBLIC_FOLDER = path.join(__dirname, "public");
 
 if (!SESSION_SECRET) {
@@ -18,12 +17,12 @@ if (!SESSION_SECRET) {
 }
 
 if (!fs.existsSync(PUBLIC_FOLDER)) {
-    console.error("Public folder not found:", PUBLIC_FOLDER);
+    console.error("Public folder not found!");
     process.exit(1);
 }
 
 if (!fs.existsSync(path.join(PUBLIC_FOLDER, "index.html"))) {
-    console.error("index.html not found inside public folder!");
+    console.error("index.html not found!");
     process.exit(1);
 }
 
@@ -48,35 +47,50 @@ app.use(session({
     }
 }));
 
-// Serve CSS, JavaScript and other public files
-app.use(express.static(PUBLIC_FOLDER));
-
-// Homepage routes
+// HOMEPAGE - LOGIN REQUIRED
 app.get("/", (req, res) => {
+    if (!req.session.userId) {
+        return res.redirect("/login.html");
+    }
+
     res.sendFile(path.join(PUBLIC_FOLDER, "index.html"));
 });
 
+// PROTECT HOMEPAGE
 app.get("/index.html", (req, res) => {
+    if (!req.session.userId) {
+        return res.redirect("/login.html");
+    }
+
     res.sendFile(path.join(PUBLIC_FOLDER, "index.html"));
 });
 
-// Other website pages
+// LOGIN PAGE
 app.get("/login.html", (req, res) => {
     res.sendFile(path.join(PUBLIC_FOLDER, "login.html"));
 });
 
+// SIGNUP PAGE
 app.get("/signup.html", (req, res) => {
     res.sendFile(path.join(PUBLIC_FOLDER, "signup.html"));
 });
 
+// PROTECT DASHBOARD
 app.get("/dashboard.html", (req, res) => {
+    if (!req.session.userId) {
+        return res.redirect("/login.html");
+    }
+
     res.sendFile(path.join(PUBLIC_FOLDER, "dashboard.html"));
 });
 
+// Serve CSS, JS and other assets
+app.use(express.static(PUBLIC_FOLDER, {
+    index: false
+}));
 
 // USER REGISTRATION
 app.post("/signup", async (req, res) => {
-
     const { name, email, password } = req.body;
 
     if (!name || !email || !password) {
@@ -94,11 +108,9 @@ app.post("/signup", async (req, res) => {
     try {
         const hashedPassword = await bcrypt.hash(password, 10);
 
-        const insertUser = db.prepare(
+        db.prepare(
             "INSERT INTO users (name, email, password) VALUES (?, ?, ?)"
-        );
-
-        insertUser.run(
+        ).run(
             name.trim(),
             email.trim().toLowerCase(),
             hashedPassword
@@ -109,7 +121,6 @@ app.post("/signup", async (req, res) => {
         });
 
     } catch (error) {
-
         if (error.code === "SQLITE_CONSTRAINT_UNIQUE") {
             return res.status(409).json({
                 message: "Email already registered"
@@ -124,10 +135,8 @@ app.post("/signup", async (req, res) => {
     }
 });
 
-
 // USER LOGIN
 app.post("/login", async (req, res) => {
-
     const { email, password } = req.body;
 
     if (!email || !password) {
@@ -159,7 +168,6 @@ app.post("/login", async (req, res) => {
         }
 
         req.session.regenerate((error) => {
-
             if (error) {
                 return res.status(500).json({
                     message: "Login failed"
@@ -171,7 +179,6 @@ app.post("/login", async (req, res) => {
             req.session.userEmail = user.email;
 
             req.session.save((saveError) => {
-
                 if (saveError) {
                     return res.status(500).json({
                         message: "Session could not be saved"
@@ -185,7 +192,6 @@ app.post("/login", async (req, res) => {
         });
 
     } catch (error) {
-
         console.error(error);
 
         res.status(500).json({
@@ -194,10 +200,8 @@ app.post("/login", async (req, res) => {
     }
 });
 
-
 // CHECK LOGGED-IN USER
 app.get("/me", (req, res) => {
-
     if (!req.session.userId) {
         return res.status(401).json({
             message: "Please login first"
@@ -211,12 +215,9 @@ app.get("/me", (req, res) => {
     });
 });
 
-
 // USER LOGOUT
 app.post("/logout", (req, res) => {
-
     req.session.destroy((error) => {
-
         if (error) {
             return res.status(500).json({
                 message: "Logout failed"
@@ -230,7 +231,6 @@ app.post("/logout", (req, res) => {
         });
     });
 });
-
 
 // START SERVER
 app.listen(PORT, () => {
