@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberShield | Login</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+
+<body>
+
+    <div class="login-container">
+
+        <h1>🛡️ CyberShield</h1>
+
+        <p class="subtitle">Welcome Back!</p>
+
+        <form id="loginForm">
+
+            <input type="email" id="loginEmail"
+                placeholder="Enter your Email" required>
+
+            <input type="password" id="loginPassword"
+                placeholder="Enter your Password" required>
+
+            <button type="submit">Login</button>
+
+        </form>
+
+        <p class="signup-text">
+            Don't have an account?
+            <a href="signup.html">Sign Up</a>
+        </p>
+
+        <a href="index.html" class="back-link">← Back to Home</a>
+
+    </div>
+
+    <script>
+
+        document.getElementById("loginForm").addEventListener("submit", async function(event) {
+
+            event.preventDefault();
+
+            const email = document.getElementById("loginEmail").value;
+            const password = document.getElementById("loginPassword").value;
+
+            try {
+
+                const response = await fetch("/login", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        email,
+                        password
+                    })
+                });
+
+                const result = await response.json();
+
+                alert(result.message);
+
+                if (response.ok) {
+                    window.location.href = "index.html";
+                }
+
+            } catch (error) {
+
+                alert("Unable to connect to the server!");
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>

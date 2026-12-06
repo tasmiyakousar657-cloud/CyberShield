@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberShield | Cyber Safety Platform</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header>
+        <nav class="navbar">
+
+            <h2 class="logo">🛡️ CyberShield</h2>
+
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="#scanner">Scam Scanner</a>
+                <a href="#awareness">Awareness</a>
+                <a href="#tips">Safety Tips</a>
+                <a href="#quiz">Cyber Quiz</a>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="login.html" id="loginLink">Login</a>
+                <a href="#" id="logoutLink" style="display:none;">Logout</a>
+            </div>
+
+        </nav>
+    </header>
+
+    <!-- Homepage -->
+    <section id="home" class="hero">
+        <h1>Stay Safe in the Digital World</h1>
+        <p>Protect yourself from phishing attacks,
+            digital arrest scams and malicious applications.</p>
+        <a href="#scanner" class="btn">Check for Scams</a>
+    </section>
+
+    <!-- Scam Scanner -->
+    <section id="scanner" class="scanner">
+        <h2>Scam Detection Center</h2>
+        <p>Check suspicious links and messages before trusting them.</p>
+
+        <div class="scanner-container">
+            <h3>🔗 Check Suspicious Website Link</h3>
+            <input type="text" id="urlInput"
+                placeholder="Paste your suspicious website link here...">
+            <button onclick="checkURL()">Scan Link</button>
+            <div id="urlResult"></div>
+
+            <hr>
+
+            <h3>💬 Check Suspicious Message</h3>
+            <textarea id="messageInput"
+                placeholder="Paste your suspicious SMS, WhatsApp message or email here..."></textarea>
+            <button onclick="checkMessage()">Analyse Message</button>
+            <div id="messageResult"></div>
+
+            <p class="scanner-note">
+                ⚠️ Note: This is a basic demo scanner.
+                Always verify suspicious links and messages carefully.
+                A low-risk result does not guarantee safety.
+            </p>
+        </div>
+    </section>
+
+    <!-- Dashboard -->
+    <section id="dashboard">
+        <h2>CyberShield Dashboard</h2>
+
+        <div class="scanner-container">
+            <h3>Stay Protected Online!</h3>
+
+            <div class="stats-container">
+                <div class="stat-box">
+                    <h3 id="totalLinks">0</h3>
+                    <p>Total Links Scanned</p>
+                </div>
+
+                <div class="stat-box">
+                    <h3 id="totalMessages">0</h3>
+                    <p>Messages Analysed</p>
+                </div>
+
+                <div class="stat-box">
+                    <h3 id="highRisk">0</h3>
+                    <p>High Risk Detections</p>
+                </div>
+            </div>
+
+            <p>Scan suspicious links and messages to stay safe.</p>
+        </div>
+    </section>
+
+    <!-- Awareness -->
+    <section id="awareness">
+        <h2>Know the Common Cyber Scams</h2>
+        <p>Learn how scammers trick people and how to stay protected.</p>
+
+        <div class="scam-container">
+            <div class="scam-card">
+                <h3>🎣 Phishing Scams</h3>
+                <p>Fake emails and websites that steal your passwords and banking details.</p>
+            </div>
+
+            <div class="scam-card">
+                <h3>📞 Digital Arrest Scams</h3>
+                <p>Fraudsters pretend to be police officers and threaten people to demand money.</p>
+            </div>
+
+            <div class="scam-card">
+                <h3>💼 Fake Job Offers</h3>
+                <p>Scammers promise easy jobs and ask for registration fees or personal information.</p>
+            </div>
+
+            <div class="scam-card">
+                <h3>📱 Malicious Applications</h3>
+                <p>Dangerous apps that may steal personal information or misuse device permissions.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Emergency Help -->
+    <section id="emergency">
+        <h2>🚨 Need Help? Report Cybercrime</h2>
+        <p>If you are a victim of online fraud, report it immediately.</p>
+
+        <div class="scanner-container">
+            <h3>Cyber Crime Helpline</h3>
+            <h2>1930</h2>
+            <p>Call 1930 to report financial cyber fraud in India.</p>
+
+            <br>
+
+            <a href="https://cybercrime.gov.in/"
+                target="_blank" rel="noopener noreferrer"
+                class="btn">Report Cybercrime Online</a>
+        </div>
+    </section>
+
+    <!-- Safety Tips -->
+    <section id="tips">
+        <h2>🛡️ Cyber Safety Tips</h2>
+        <p>Follow these simple rules to stay safe online.</p>
+
+        <div class="scam-container">
+            <div class="scam-card">
+                <h3>🔐 Protect Your Password</h3>
+                <p>Use strong passwords and never share them with anyone.</p>
+            </div>
+
+            <div class="scam-card">
+                <h3>📩 Avoid Unknown Links</h3>
+                <p>Never click suspicious links received through SMS or email.</p>
+            </div>
+
+            <div class="scam-card">
+                <h3>🔑 Never Share OTP</h3>
+                <p>Never share your OTP, PIN or banking details with strangers.</p>
+            </div>
+
+            <div class="scam-card">
+                <h3>📱 Download Safe Apps</h3>
+                <p>Install applications only from trusted sources.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Daily Cyber Safety Tip -->
+    <section id="dailyTip">
+        <h2>💡 Cyber Safety Tip of the Day</h2>
+
+        <div class="scanner-container">
+            <p id="dailyTipText">Loading your daily safety tip...</p>
+            <button onclick="showDailyTip()">🔄 New Tip</button>
+        </div>
+    </section>
+
+    <!-- Cyber Safety Checklist -->
+    <section id="checklist">
+        <h2>✅ My Cyber Safety Checklist</h2>
+
+        <div class="scanner-container">
+
+            <label>
+                <input type="checkbox" class="safetyCheck">
+                I use strong passwords.
+            </label>
+
+            <br><br>
+
+            <label>
+                <input type="checkbox" class="safetyCheck">
+                I never share my OTP.
+            </label>
+
+            <br><br>
+
+            <label>
+                <input type="checkbox" class="safetyCheck">
+                I avoid suspicious links.
+            </label>
+
+            <br><br>
+
+            <label>
+                <input type="checkbox" class="safetyCheck">
+                I use two-factor authentication.
+            </label>
+
+            <br><br>
+
+            <label>
+                <input type="checkbox" class="safetyCheck">
+                I download apps from trusted sources.
+            </label>
+
+            <h3 id="checkProgress">Completed: 0/5</h3>
+
+            <div class="progress-container">
+                <div id="progressBar"></div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Cyber Safety Quiz -->
+    <section id="quiz">
+        <h2>🧠 Test Your Cyber Safety Knowledge</h2>
+
+        <p>Answer these questions and see how cyber-safe you are!</p>
+
+        <div class="scanner-container">
+
+            <h3>1. Should you share your OTP with anyone?</h3>
+
+            <button onclick="checkAnswer(1, 'wrong')">Yes</button>
+            <button onclick="checkAnswer(1, 'correct')">No</button>
+
+            <p id="answer1"></p>
+
+            <hr>
+
+            <h3>2. What should you do with a suspicious link?</h3>
+
+            <button onclick="checkAnswer(2, 'correct')">Avoid clicking it</button>
+            <button onclick="checkAnswer(2, 'wrong')">Click immediately</button>
+
+            <p id="answer2"></p>
+
+            <hr>
+
+            <h3>3. What is the cybercrime helpline in India?</h3>
+
+            <button onclick="checkAnswer(3, 'wrong')">100</button>
+            <button onclick="checkAnswer(3, 'correct')">1930</button>
+
+            <p id="answer3"></p>
+
+            <h3 id="quizScore">Your Score: 0/3</h3>
+
+            <button onclick="resetQuiz()">🔄 Try Again</button>
+
+        </div>
+    </section>
+
+    <!-- About CyberShield -->
+    <section id="about">
+        <h2>About CyberShield</h2>
+
+        <div class="scanner-container">
+
+            <p>
+                CyberShield is a cyber safety awareness platform
+                designed to help people identify common online scams,
+                understand cyber threats and develop safe digital habits.
+            </p>
+
+            <p>
+                Our mission is to create awareness about online fraud
+                and encourage everyone to stay alert and protected
+                in the digital world.
+            </p>
+
+            <h3>Stay Alert. Think Smart. Stay Safe. 🛡️</h3>
+
+        </div>
+    </section>
+
+    <!-- Back to Top Button -->
+    <button id="backToTop" onclick="scrollToTop()">
+        ⬆ Back to Top
+    </button>
+
+    <footer>
+        <p>© 2026 CyberShield | Stay Alert, Stay Safe.</p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+</html>
