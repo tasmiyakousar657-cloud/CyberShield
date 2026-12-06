@@ -1,3 +1,4 @@
+require("dotenv").config();
 const express = require("express");
 const db = require("./database");
 const session = require("express-session");
@@ -9,6 +10,7 @@ const app = express();
 
 const PORT = process.env.PORT || 3000;
 const SESSION_SECRET = process.env.SESSION_SECRET;
+
 const PUBLIC_FOLDER = path.join(__dirname, "public");
 
 if (!SESSION_SECRET) {
@@ -84,7 +86,7 @@ app.get("/dashboard.html", (req, res) => {
     res.sendFile(path.join(PUBLIC_FOLDER, "dashboard.html"));
 });
 
-// Serve CSS, JS and other assets
+// Static files
 app.use(express.static(PUBLIC_FOLDER, {
     index: false
 }));
@@ -108,12 +110,13 @@ app.post("/signup", async (req, res) => {
     try {
         const hashedPassword = await bcrypt.hash(password, 10);
 
-        db.prepare(
-            "INSERT INTO users (name, email, password) VALUES (?, ?, ?)"
-        ).run(
-            name.trim(),
-            email.trim().toLowerCase(),
-            hashedPassword
+        await db.query(
+            "INSERT INTO users (name, email, password) VALUES ($1, $2, $3)",
+            [
+                name.trim(),
+                email.trim().toLowerCase(),
+                hashedPassword
+            ]
         );
 
         res.json({
@@ -121,7 +124,7 @@ app.post("/signup", async (req, res) => {
         });
 
     } catch (error) {
-        if (error.code === "SQLITE_CONSTRAINT_UNIQUE") {
+        if (error.code === "23505") {
             return res.status(409).json({
                 message: "Email already registered"
             });
@@ -146,9 +149,12 @@ app.post("/login", async (req, res) => {
     }
 
     try {
-        const user = db.prepare(
-            "SELECT * FROM users WHERE email = ?"
-        ).get(email.trim().toLowerCase());
+        const result = await db.query(
+            "SELECT * FROM users WHERE email = $1",
+            [email.trim().toLowerCase()]
+        );
+
+        const user = result.rows[0];
 
         if (!user) {
             return res.status(401).json({
@@ -232,9 +238,29 @@ app.post("/logout", (req, res) => {
     });
 });
 
-// START SERVER
-app.listen(PORT, () => {
-    console.log("CyberShield Database Connected Successfully!");
-    console.log("Public folder:", PUBLIC_FOLDER);
-    console.log(`CyberShield server running on port ${PORT}`);
-});
+// START SERVER AFTER DATABASE SETUP
+async function startServer() {
+    try {
+        await db.query(`
+            CREATE TABLE IF NOT EXISTS users (
+                id SERIAL PRIMARY KEY,
+                name VARCHAR(255) NOT NULL,
+                email VARCHAR(255) UNIQUE NOT NULL,
+                password TEXT NOT NULL
+            )
+        `);
+
+        console.log("CyberShield PostgreSQL Connected Successfully!");
+
+        app.listen(PORT, () => {
+            console.log("Public folder:", PUBLIC_FOLDER);
+            console.log(`CyberShield server running on port ${PORT}`);
+        });
+
+    } catch (error) {
+        console.error("Database setup failed:", error);
+        process.exit(1);
+    }
+}
+
+startServer();
